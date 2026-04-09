@@ -1,0 +1,24 @@
+--- youtube.js
++++ youtube.js
+@@ -41,19 +41,5 @@
+       }
+     }
+ 
+-    // 2. Inject a script into the main world to call YouTube's native skipAd function
+-    if (isAdShowing) {
+-      const script = document.createElement("script");
+-      script.textContent = `
+-        try {
+-          const player = document.getElementById("movie_player");
+-          if (player && typeof player.skipAd === "function") {
+-            player.skipAd();
+-          }
+-        } catch (e) {}
+-      `;
+-      (document.head || document.documentElement).appendChild(script);
+-      script.remove();
+-    }
+-
+-    // 3. Fallback: If it's an ad and we haven't clicked skip, fast forward/seek instantly
++    // 2. Fallback: If it's an ad and we haven't clicked skip, fast forward/seek instantly
+     if (isAdShowing && video) {
